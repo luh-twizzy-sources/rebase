@@ -13,3 +13,4 @@ storage:
     backend: local
     local:
       path: /tmp/tempo/traces
+  retention: 720h
