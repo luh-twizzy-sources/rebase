@@ -45,12 +45,16 @@ export function normalizeApiError(error, fallback = 'Request failed.') {
     return validationMessage;
   }
 
-  if (status === 400) return 'Invalid request data.';
-  if (status === 401) return 'Unauthorized. Please sign in again.';
-  if (status === 403) return 'Access denied.';
-  if (status === 404) return 'Resource not found.';
-  if (status >= 500) return 'Server error. Please try later.';
+  const statusMessages = {
+    400: 'Invalid request data.',
+    401: 'Unauthorized. Please sign in again.',
+    403: 'Access denied.',
+    404: 'Resource not found.',
+  };
 
-  return fallback;
+  if (status >= 500) {
+    return 'Server error. Please try later.';
+  }
+
+  return statusMessages[status] || fallback;
 }
-
